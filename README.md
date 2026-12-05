@@ -1,0 +1,127 @@
+# Awesome Project Management Skills [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+> A curated list of AI agent skills for project managers, program managers, PMO leaders and Scrum Masters.
+
+A skill is a folder of instructions, usually a `SKILL.md` file, that teaches an AI assistant how to do one job. You install it once, and the assistant uses it when that job comes up. Skills work in Claude, and most of them also work in ChatGPT, Copilot, Gemini, Cursor, Codex and other assistants that follow the [Agent Skills](https://agentskills.io) format.
+
+Every entry was read before it was added. Each one has at least one skill file, explains how to install it, and was updated in the last 12 months. Being listed is not a review of quality or security, so read a skill before you install it, especially one that runs scripts.
+
+Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills). It is listed under the same rules as everything else.
+
+## Contents
+
+- [Getting started](#getting-started)
+- [Project and PMO collections](#project-and-pmo-collections)
+- [Project management in larger skill libraries](#project-management-in-larger-skill-libraries)
+- [Agile and Scrum](#agile-and-scrum)
+- [Industry-specific](#industry-specific)
+- [Working in your tracker](#working-in-your-tracker)
+- [Official connectors](#official-connectors)
+- [When coding agents run the project](#when-coding-agents-run-the-project)
+- [Certification and study](#certification-and-study)
+- [Other languages](#other-languages)
+- [Related](#related)
+
+## Getting started
+
+- [Agent Skills](https://agentskills.io) - The open format most of these skills follow, with the list of assistants that support it.
+- [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) - Anthropic's guide to turning skills on and uploading them.
+
+## Project and PMO collections
+
+Sets of skills for people who run projects, programs and portfolios.
+
+- [AIPM](https://github.com/JeffGeissler/Adaptive-Intelligence-PPM) - Framework for portfolio, program and project management, with skills that help leaders examine evidence and challenge assumptions.
+- [Execution Drift Skills](https://github.com/Pulseboard-ai/execution-drift-skills) - Compares what a status report says with Jira, GitHub, Slack and the PRD, and lists each mismatch with its evidence. Written for TPMs and engineering leads.
+- [PM Operating Model](https://github.com/Protogrumbles/pm-operating-model) - Skills in four lanes: project (charter, schedule, RAID log, status report), program (RACI, escalation, OKRs), technical program (rollout plans, cutover gates) and portfolio.
+- [PMO Assistant](https://github.com/RootCawsLLC/pmo-assistant) - Runs a daily cadence of briefs and end-of-day reports and keeps a ledger of every commitment and open item.
+- [PMO Docs](https://github.com/kmutahar/pmo-docs) - Keeps tasks, risks and decisions in YAML files and drafts project documents from them, so the assistant does not make up facts.
+- [PMO Platform](https://github.com/cody-hutson/pmo-platform) - Modules for program operations and release management in Claude Code, for senior program managers and PMO directors.
+- [PMO Skills (antasar-ai)](https://github.com/antasar-ai/pmo-skills) - Five short skills for IT PMO work, including summaries and reports written for one reader.
+- [PMO Skills (faisal50ai)](https://github.com/faisal50ai/pmo-skills) - Turns project notes into RAID log changes you can review, then writes status reports from the same records.
+- [PMO Skills (jsconu)](https://github.com/jsconu/pmo-skills) - Checks to run before a sponsor sees anything, including meeting debriefs, status challenges, date reconciliation, impact tracing and steering prep.
+- [Project Manager for Claude Cowork](https://github.com/KirKruglov/claude-project-manager) - Cowork plugin that covers a project from initiation to closure with charters, plans, budgets and risk registers. Based on PMBOK 8 and agile, in English and Russian.
+
+## Project management in larger skill libraries
+
+Big general collections with a section for project work.
+
+- [Claude Skills by alirezarezvani](https://github.com/alirezarezvani/claude-skills/tree/main/project-management) - Project management section with senior PM, Scrum Master, Jira, Confluence and meeting analysis skills.
+- [Claude Skills by borghei](https://github.com/borghei/Claude-Skills/tree/main/project-management) - Project management section with program manager, delivery manager, senior PM, Scrum Master and agile coach skills, plus Jira, Linear and Notion skills.
+- [Knowledge Work Plugins: Operations](https://github.com/anthropics/knowledge-work-plugins/tree/main/operations) - Anthropic's official operations plugin, with status report, risk assessment, change request and capacity planning skills.
+- [PM Skills by mohitagw15856](https://github.com/mohitagw15856/pm-claude-skills) - Large library built mainly for product managers that also covers stakeholder updates and risk registers.
+
+## Agile and Scrum
+
+- [Jira Board Discovery](https://github.com/ilyaszhunussov/jira-board-discovery) - Interviews a team's manager and recommends a Jira board, statuses and settings.
+- [Loremaster](https://github.com/loremaster-ai/loremaster) - Scrum Master and PM skills for Hermes Agent, built around a project wiki that stays the source of truth.
+- [One Page Report](https://github.com/saviossouto-claudeai/one-page-report) - Turns a Jira or Azure DevOps CSV export into flow metrics and a probabilistic forecast for a one-page sprint report. In Portuguese and English.
+- [Scrum Master Skills](https://github.com/dstevenson1981/scrum-master-skills) - Skills for every Scrum event, SAFe events, impediments, estimation and metrics, plus a class on building your own.
+- [Scrum Skills](https://github.com/abrahamFerga/scrum-skills) - Scrum skills that work on your board, such as checking a user story against INVEST in Azure DevOps.
+- [scrum-skill (ukkit)](https://github.com/ukkit/scrum-skill) - Turns a PRD or design doc into a Scrum backlog with sprints, story points and dependencies.
+
+## Industry-specific
+
+- [AI-PMO Skills](https://github.com/alexgrebeshok-coder/ai-pmo-skills) - PMO skills for road, bridge and infrastructure construction, including Gantt plans with critical path and progress tracking. Triggers are in Russian.
+- [DDC Skills for Construction](https://github.com/datadrivenconstruction/DDC_Skills_for_AI_Agents_in_Construction) - Skills for construction companies, including schedule management, cost management, procurement and closeout.
+- [JGS Systems Engineering Knowledge Packs](https://github.com/jgsystemsconsulting/jgs-se-knowledge-packs) - Knowledge packs built from public sources such as the GAO cost and schedule guides, NASA risk and schedule handbooks and MIL-STD-881 work breakdown structures.
+- [Legal Project Management Skills](https://github.com/legalopsconsulting/lpm-skills) - How experienced legal project managers run complex legal matters.
+- [Management Consulting Plugin](https://github.com/anotb/management-consulting-plugin) - Skills for a consulting engagement, from structuring the problem through implementation and closeout.
+- [Power BI Project Hub](https://github.com/gusbavia/pbi-project-hub) - Builds an Obsidian vault for running Power BI client projects from discovery to sign-off.
+
+## Working in your tracker
+
+Skills that know how to work inside a specific tool.
+
+- [CLI Agent Power Tools for Smartsheet](https://github.com/smartsheet/cli-agent-power-tools) - Smartsheet's own agents for Claude Code and Gemini CLI that find bottlenecks, scan for risk, prep standups and draft updates.
+- [Jira Skill](https://github.com/lufox-digital/jira-skill) - Works with Jira issues, worklogs and sprints from Claude Code, on Cloud and on Server or Data Center.
+- [Linear Skill](https://github.com/wrsmith108/linear-claude-skill) - Manages Linear issues, projects and teams from Claude Code.
+
+## Official connectors
+
+Many skills need to read your tools. These MCP servers are maintained by the tools' own vendors.
+
+- [Asana](https://developers.asana.com/docs/using-asanas-mcp-server) - Read and update Asana tasks and projects.
+- [Atlassian](https://github.com/atlassian/atlassian-mcp-server) - Read and update Jira, Confluence and Jira Service Management.
+- [Linear](https://linear.app/docs/mcp) - Read and update Linear issues and projects.
+- [monday.com](https://github.com/mondaycom/mcp) - Read and update monday.com boards and items.
+- [Notion](https://github.com/makenotion/notion-mcp-server) - Read and update Notion pages and databases.
+- [Smartsheet](https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server) - Read and update Smartsheet sheets.
+
+## When coding agents run the project
+
+For software teams whose AI agents plan and track their own work.
+
+- [CCPM](https://github.com/automazeio/ccpm) - Turns PRDs into epics and GitHub issues and runs several agents in parallel, with each change traced back to the spec.
+- [Project Manager Skill](https://github.com/finna/project-manager-skill) - ChatGPT skill that takes software, app and game projects through milestones, build testing and fix-and-retest loops.
+- [scrum-skill (kevanwee)](https://github.com/kevanwee/scrum-skill) - Runs Scrum with AI teammates in Codex and Claude Code, with a human product owner accountable for decisions.
+
+## Certification and study
+
+- [PMP Tutor](https://github.com/pmcoe-ai1/pmp-tutor-skill) - Study companion for the PMP, CAPM, PMI-ACP and PMI-CP exams, from a PMI Authorized Training Partner.
+
+## Other languages
+
+- [ChronoPM](https://github.com/qiusuo0226/chrono-pm-skill) - Chinese. Keeps project facts in Markdown files and asks before important changes take effect.
+- [Gestão de Projetos](https://github.com/italoalino/claude-skill-gestao-projetos) - Portuguese and English. A day-to-day project management copilot based on PMBOK 8 and agile practice.
+- [PMBOK 6](https://github.com/mb-mal/pmbok6) - Russian. Planning, earned value, PERT, critical path, risk and PMP exam prep.
+- [Project Management Guide](https://github.com/genapohub/project-mgmt-guide) - Chinese. Produces charters, WBS, milestone plans, risk registers and communication plans for five common situations.
+
+## Related
+
+- [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) - Agent skills for every field.
+- [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Claude skills for every field.
+- [Awesome Legal Skills](https://github.com/lawve-ai/awesome-legal-skills) - Skills for legal work.
+- [Awesome PM Skills](https://github.com/menkesu/awesome-pm-skills) - Product management workflows based on Lenny's Podcast.
+- [Awesome Project Management](https://github.com/shahedbd/awesome-project-management) - Project management tools and resources.
+- [Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills) - Skills for product managers.
+
+## Contributing
+
+Suggestions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first.
+
+## License
+
+[![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
+
+To the extent possible under law, the contributors have waived all copyright and related rights to this list.
