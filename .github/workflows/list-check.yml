@@ -1,0 +1,68 @@
+name: List check
+
+# Weekly: test every link and flag missing, moved, archived or stale repositories,
+# then keep one open "Weekly list check" issue up to date (closed when all is well).
+# Pull requests: check the format of the whole list and test only the links they add.
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays at 14:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - README.md
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the format and the new links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_list.py --changed-from "origin/${{ github.base_ref }}"
+
+  weekly:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every entry
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/check_list.py --report report.md
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # 0 = nothing to fix, 10 = problems found; anything else means the check itself broke.
+          if [ "$status" -ne 0 ] && [ "$status" -ne 10 ]; then exit "$status"; fi
+      - name: Open, update or close the maintenance issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          title="Weekly list check"
+          today=$(date -u +%Y-%m-%d)
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label maintenance --state open \
+            --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$STATUS" = "10" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file report.md
+              gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "Still open after the check on $today. The list above is current."
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label maintenance --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "The check on $today found nothing to fix."
+          fi

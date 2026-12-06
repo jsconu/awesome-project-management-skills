@@ -1,0 +1,69 @@
+name: Suggest a skill
+description: Suggest a skill, collection or connector for the list. No Markdown or pull request needed.
+title: "Suggest: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. You don't need to edit any files. Fill in what you know and I'll take care of the rest.
+
+        The list is for skills that help people run projects, programs, portfolios and agile teams. The full rules are in [CONTRIBUTING.md](https://github.com/jsconu/awesome-project-management-skills/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The repository or page where the skill lives.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Status Report Checker
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+      description: One or two plain sentences. Say what it does, not how good it is.
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where does it fit?
+      options:
+        - Project and PMO collections
+        - Project management in larger skill libraries
+        - Agile and Scrum
+        - Industry-specific
+        - Working in your tracker
+        - Official connectors
+        - When coding agents run the project
+        - Certification and study
+        - Other languages
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: own-project
+    attributes:
+      label: Is this your own project?
+      description: Your own work is welcome. This is only so the list stays transparent.
+      options:
+        - "Yes, I maintain it"
+        - "No"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: What have you checked?
+      description: Tick what you know. It's fine to leave one blank if you're not sure.
+      options:
+        - label: It has at least one skill file (SKILL.md or the equivalent for its assistant).
+        - label: Its README says what it does and how to install it.
+        - label: It was updated in the last 12 months.

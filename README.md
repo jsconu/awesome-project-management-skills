@@ -4,7 +4,9 @@
 
 A skill is a folder of instructions, usually a `SKILL.md` file, that teaches an AI assistant how to do one job. You install it once, and the assistant uses it when that job comes up. Skills work in Claude, and most of them also work in ChatGPT, Copilot, Gemini, Cursor, Codex and other assistants that follow the [Agent Skills](https://agentskills.io) format.
 
-Every entry was read before it was added. Each one has at least one skill file, explains how to install it, and was updated in the last 12 months. Being listed is not a review of quality or security, so read a skill before you install it, especially one that runs scripts.
+Every entry was read before it was added. Each one has at least one skill file, explains how to install it, and was updated in the last 12 months. A weekly check tests every link and flags entries that are archived or out of date. Being listed is not a review of quality or security, so read a skill before you install it, especially one that runs scripts.
+
+Know a skill that belongs here? [Suggest it with a short form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). No Markdown needed.
 
 Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills). It is listed under the same rules as everything else.
 
@@ -118,7 +120,7 @@ For software teams whose AI agents plan and track their own work.
 
 ## Contributing
 
-Suggestions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first.
+Suggestions are welcome. The easiest way is the [suggestion form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). To open a pull request instead, read the [contribution guidelines](CONTRIBUTING.md) first.
 
 ## License
 

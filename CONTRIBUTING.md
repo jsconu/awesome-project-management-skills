@@ -1,6 +1,9 @@
 # Contributing
 
-Thanks for suggesting a skill. Open a pull request that adds one line. If you'd rather not edit the file, open an issue with the link and I'll add it.
+Thanks for suggesting a skill. There are two ways to do it:
+
+- **The easy way:** fill in the [suggestion form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). You don't need to edit any files.
+- **A pull request:** add one line to `README.md`, following the rules below. A check runs on your pull request to test the format and your link.
 
 ## What gets in
 
@@ -26,4 +29,6 @@ Thanks for suggesting a skill. Open a pull request that adds one line. If you'd 
 
 ## Changes and removals
 
-An entry is removed when it stops meeting these rules, for example when the repository is archived or deleted, or has had no updates for 12 months. If you maintain an entry and want it changed or removed, open an issue.
+An entry is removed when it stops meeting these rules, for example when the repository is archived or deleted, or has had no updates for 12 months. A weekly check tests every link and lists anything that needs attention in an issue called "Weekly list check". If you maintain an entry and want it changed or removed, open an issue.
+
+To run the same check yourself: `python3 scripts/check_list.py`. It needs only Python. Set `GITHUB_TOKEN` to avoid GitHub's rate limit.
