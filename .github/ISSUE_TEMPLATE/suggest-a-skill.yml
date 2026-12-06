@@ -46,8 +46,6 @@ body:
         - Certification and study
         - Other languages
         - Not sure
-    validations:
-      required: true
   - type: dropdown
     id: own-project
     attributes:
@@ -56,8 +54,6 @@ body:
       options:
         - "Yes, I maintain it"
         - "No"
-    validations:
-      required: true
   - type: checkboxes
     id: rules
     attributes:
