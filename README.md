@@ -8,7 +8,7 @@ A skill is a folder of instructions, usually a `SKILL.md` file, that teaches an 
 
 Every entry was read before it was added. Skills need at least one skill file and install instructions, and must be actively maintained when they're added. Official connectors are listed when the tool's own vendor maintains them. A weekly check tests every link and skill location and flags archived or inactive entries for review. Being listed is not a review of quality or security, so read a skill before you install it, especially one that runs scripts.
 
-Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills). It is listed under the same rules as everything else.
+Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills) and [Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents). They are listed under the same rules as everything else.
 
 ## Contents
 
@@ -35,6 +35,7 @@ Sets of skills for people who run projects, programs and portfolios.
 
 - [AIPM](https://github.com/JeffGeissler/Adaptive-Intelligence-PPM) - Framework for portfolio, program and project management, with skills that help leaders examine evidence and challenge assumptions.
 - [Execution Drift Skills](https://github.com/Pulseboard-ai/execution-drift-skills) - Compares what a status report says with Jira, GitHub, Slack and the PRD, and lists each mismatch with its evidence. Written for TPMs and engineering leads.
+- [Ondatrace Delivery Agents (shared-folder skill)](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory) - Gives PMOs shared project memory in SharePoint, reconciles status and risks across projects, and builds portfolio views from approved updates.
 - [PM Operating Model](https://github.com/Protogrumbles/pm-operating-model) - Skills in four lanes: project (charter, schedule, RAID log, status report), program (RACI, escalation, OKRs), technical program (rollout plans, cutover gates) and portfolio.
 - [PMO Assistant](https://github.com/RootCawsLLC/pmo-assistant) - Runs a daily cadence of briefs and end-of-day reports and keeps a ledger of every commitment and open item.
 - [PMO Docs](https://github.com/kmutahar/pmo-docs) - Keeps tasks, risks and decisions in YAML files and drafts project documents from them, so the assistant does not make up facts.
