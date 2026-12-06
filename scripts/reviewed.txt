@@ -1,0 +1,7 @@
+# Entries reviewed and kept on purpose.
+#
+# The weekly check won't flag these as archived, inactive or missing a SKILL.md,
+# but it still tests that each link works. One link per line, then a # and the
+# reason with the date it was reviewed.
+
+https://github.com/smartsheet/cli-agent-power-tools  # Smartsheet's official tools use Claude Code agent files instead of SKILL.md (2026-12-05)

@@ -2,8 +2,17 @@
 """Check the list in README.md.
 
 It checks the format of every entry, alphabetical order and duplicates, then
-tests each link. For GitHub links it also flags repositories that are missing,
-archived, moved or not updated in the last 12 months.
+tests each link. For GitHub links it also checks the linked folder or file, and
+that a skill entry still has a SKILL.md where it points.
+
+Results come in three groups:
+  Needs fixing     broken or moved links, missing folders, format problems
+  For your review  archived repositories, no updates in 12 months, no SKILL.md
+                   at the linked location. Nothing is removed automatically.
+  Check by hand    sites that refused the automated check
+
+Entries listed in scripts/reviewed.txt were reviewed and kept on purpose: they
+are not flagged for review again, but their links are still tested.
 
 Usage:
   python3 scripts/check_list.py                       check everything
@@ -12,8 +21,9 @@ Usage:
 
 Set GITHUB_TOKEN to avoid GitHub's low rate limit for anonymous requests.
 
-Exit codes: 0 when nothing needs fixing, 10 when something does.
-Any other code means the check itself failed.
+Exit codes: 0 when nothing needs attention, 10 when something does (in
+--changed-from mode, only "Needs fixing" counts). Any other code means the
+check itself failed.
 """
 import argparse
 import datetime
@@ -22,20 +32,41 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-PROBLEMS_FOUND = 10
+NEEDS_ATTENTION = 10
 STALE_DAYS = 365
 SKIP_SECTIONS = {"Contents", "Contributing", "License"}
+# Sections whose entries are not skills, so the SKILL.md check doesn't apply.
+NOT_SKILLS = {"Getting started", "Official connectors", "Related"}
 ENTRY = re.compile(r"^- \[(?P<name>[^\]]+)\]\((?P<url>[^)\s]+)\) - (?P<desc>.+)$")
 GITHUB = re.compile(
     r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/#?]+?)(?:\.git)?"
-    r"(?:/tree/(?P<ref>[^/]+)(?:/(?P<path>[^#?]+?))?)?/?(?:[#?].*)?$"
+    r"(?:/(?:tree|blob)/(?P<ref>[^/]+)(?:/(?P<path>[^#?]+?))?)?/?(?:[#?].*)?$"
 )
 USER_AGENT = "awesome-project-management-skills-check"
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_WAITS = (2, 6)  # seconds before the second and third attempts
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def normalize(url):
+    return url.rstrip("/").lower()
+
+
+def load_reviewed(path):
+    reviewed = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                link = line.split("#", 1)[0].strip()
+                if link:
+                    reviewed.add(normalize(link))
+    return reviewed
 
 
 def parse(text):
@@ -74,7 +105,7 @@ def parse(text):
 
     seen = {}
     for entry in entries:
-        key = entry["url"].rstrip("/").lower()
+        key = normalize(entry["url"])
         if key in seen:
             problems.append(f"Line {entry['line']}: {entry['url']} is already listed on line {seen[key]}.")
         else:
@@ -93,73 +124,112 @@ def request(url, token=None):
 
 
 def request_with_retry(url, token=None):
-    """Return (status, body). Network errors are retried once, then returned as status None."""
-    last_error = None
-    for _ in range(2):
+    """Return (status, body). Temporary failures are retried twice.
+
+    A network failure that persists comes back as status None with the error as the body.
+    """
+    status, body = None, b""
+    for attempt in range(len(RETRY_WAITS) + 1):
+        if attempt:
+            time.sleep(RETRY_WAITS[attempt - 1])
         try:
             return request(url, token)
         except urllib.error.HTTPError as error:
-            return error.code, b""
+            status, body = error.code, b""
+            if status not in RETRY_STATUSES:
+                return status, body
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-            last_error = error
-    return None, str(last_error).encode()
+            status, body = None, str(error).encode()
+    return status, body
 
 
-def check_github(entry, match, token, today):
-    """Return (problems, warnings) for a GitHub link."""
+def repo_paths(full_name, ref, token):
+    """Every file and folder path in the repository at ref, or None if GitHub can't list them all."""
+    status, body = request_with_retry(
+        f"https://api.github.com/repos/{full_name}/git/trees/{urllib.parse.quote(ref, safe='')}?recursive=1", token
+    )
+    if status != 200:
+        return None
+    data = json.loads(body)
+    if data.get("truncated"):
+        return None
+    return [item["path"] for item in data.get("tree", [])]
+
+
+def check_github(entry, match, token, today, reviewed):
+    """Return (problems, review, warnings) for a GitHub link."""
     owner, repo = match["owner"], match["repo"]
     status, body = request_with_retry(f"https://api.github.com/repos/{owner}/{repo}", token)
     if status == 404:
-        return [f"the repository {owner}/{repo} no longer exists or is private."], []
+        return [f"the repository {owner}/{repo} no longer exists or is private."], [], []
     if status != 200:
-        return [], [f"GitHub didn't answer for {owner}/{repo} (status {status}). Check it by hand."]
+        return [], [], [f"GitHub didn't answer for {owner}/{repo} (status {status}). Check it by hand."]
 
     data = json.loads(body)
-    problems = []
-    if data.get("full_name", "").lower() != f"{owner}/{repo}".lower():
-        problems.append(f"the repository moved to {data['full_name']}. Update the link.")
-    if data.get("archived"):
-        problems.append("the repository is archived. Remove the entry.")
-    pushed = data.get("pushed_at")
-    if pushed:
-        pushed_on = datetime.datetime.strptime(pushed[:10], "%Y-%m-%d").date()
-        if (today - pushed_on).days > STALE_DAYS:
-            problems.append(
-                f"last updated on {pushed_on}, more than 12 months ago. Remove the entry, "
-                "or keep it and note why it's still useful."
-            )
+    full_name = data["full_name"]
+    problems, review = [], []
+    if full_name.lower() != f"{owner}/{repo}".lower():
+        problems.append(f"the repository moved to {full_name}. Update the link.")
 
-    if match["path"]:
-        ref = urllib.parse.quote(match["ref"], safe="")
-        path = urllib.parse.quote(match["path"])
-        status, _ = request_with_retry(
-            f"https://api.github.com/repos/{data['full_name']}/contents/{path}?ref={ref}", token
-        )
-        if status == 404:
-            problems.append(f"the folder {match['path']} no longer exists in the repository.")
-    return problems, []
+    ref = match["ref"] or data.get("default_branch", "main")
+    path = urllib.parse.unquote(match["path"]) if match["path"] else None
+    paths = repo_paths(full_name, ref, token)
+
+    if path:
+        if paths is not None:
+            exists = any(p == path or p.startswith(path + "/") for p in paths)
+        else:
+            status, _ = request_with_retry(
+                f"https://api.github.com/repos/{full_name}/contents/{urllib.parse.quote(path)}"
+                f"?ref={urllib.parse.quote(ref, safe='')}",
+                token,
+            )
+            exists = status != 404
+        if not exists:
+            problems.append(f"{path} no longer exists in the repository. The skill may have moved.")
+
+    is_reviewed = normalize(entry["url"]) in reviewed
+    if not is_reviewed:
+        if data.get("archived"):
+            review.append("the repository is archived. Decide whether the entry should stay.")
+        pushed = data.get("pushed_at")
+        if pushed:
+            pushed_on = datetime.date.fromisoformat(pushed[:10])
+            if (today - pushed_on).days > STALE_DAYS:
+                review.append(f"no updates since {pushed_on}, more than 12 months ago. Decide whether it's still useful.")
+        if entry["section"] not in NOT_SKILLS and paths is not None and not problems:
+            prefix = path or ""
+            has_skill = any(
+                p.endswith("SKILL.md") and (not prefix or p == prefix or p.startswith(prefix + "/"))
+                for p in paths
+            )
+            if not has_skill:
+                review.append(
+                    "no SKILL.md at the linked location. Check that the skill hasn't moved or changed format."
+                )
+    return problems, review, []
 
 
 def check_web(entry):
-    """Return (problems, warnings) for any other link."""
+    """Return (problems, review, warnings) for any other link."""
     status, body = request_with_retry(entry["url"])
     if status is None:
-        return [f"the link could not be reached ({body.decode(errors='replace')})."], []
+        return [f"the link could not be reached ({body.decode(errors='replace')})."], [], []
     if status in (401, 403, 429):
-        return [], [f"the site refused the automated check (status {status}). Check it by hand."]
+        return [], [], [f"the site refused the automated check (status {status}). Check it by hand."]
     if status >= 400:
-        return [f"the link returns an error (status {status})."], []
-    return [], []
+        return [f"the link returns an error (status {status})."], [], []
+    return [], [], []
 
 
-def check_link(entry, token, today):
+def check_link(entry, token, today, reviewed):
     match = GITHUB.match(entry["url"])
     try:
         if match:
-            return check_github(entry, match, token, today)
+            return check_github(entry, match, token, today, reviewed)
         return check_web(entry)
     except Exception as error:  # one bad link shouldn't stop the whole check
-        return [], [f"the check failed on this link ({error}). Check it by hand."]
+        return [], [], [f"the check failed on this link ({error}). Check it by hand."]
 
 
 def added_urls(base_ref, readme):
@@ -183,12 +253,14 @@ def describe(entry):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--readme", default="README.md")
+    parser.add_argument("--reviewed", default=os.path.join(HERE, "reviewed.txt"))
     parser.add_argument("--report", help="also write the report to this file")
     parser.add_argument("--changed-from", help="only test links added since this git ref")
     args = parser.parse_args()
 
     with open(args.readme, encoding="utf-8") as handle:
         entries, problems = parse(handle.read())
+    reviewed = load_reviewed(args.reviewed)
 
     to_check = entries
     if args.changed_from:
@@ -197,11 +269,12 @@ def main():
 
     token = os.environ.get("GITHUB_TOKEN")
     today = datetime.date.today()
-    warnings = []
+    review, warnings = [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda entry: check_link(entry, token, today), to_check))
-    for entry, (link_problems, link_warnings) in zip(to_check, results):
+        results = list(pool.map(lambda entry: check_link(entry, token, today, reviewed), to_check))
+    for entry, (link_problems, link_review, link_warnings) in zip(to_check, results):
         problems += [f"{describe(entry)}: {text}" for text in link_problems]
+        review += [f"{describe(entry)}: {text}" for text in link_review]
         warnings += [f"{describe(entry)}: {text}" for text in link_warnings]
 
     count = len(to_check)
@@ -209,10 +282,18 @@ def main():
     lines = [f"Checked the format of {len(entries)} entries and tested {scope} on {today}.", ""]
     if problems:
         lines += ["## Needs fixing", ""] + [f"- [ ] {text}" for text in problems] + [""]
+    if review:
+        lines += ["## For your review", ""] + [f"- [ ] {text}" for text in review] + [""]
     if warnings:
         lines += ["## Check by hand", ""] + [f"- [ ] {text}" for text in warnings] + [""]
-    if not problems and not warnings:
-        lines.append("Nothing needs fixing.")
+    if problems or review:
+        lines += [
+            "Nothing is removed automatically. For review items, either remove the entry or keep it "
+            "by adding its link and a short reason to `scripts/reviewed.txt`.",
+            "",
+        ]
+    if not problems and not review and not warnings:
+        lines.append("Nothing needs attention.")
     report = "\n".join(lines).rstrip() + "\n"
 
     print(report)
@@ -223,7 +304,9 @@ def main():
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write(report)
-    return PROBLEMS_FOUND if problems else 0
+
+    needs_attention = problems if args.changed_from else problems or review
+    return NEEDS_ATTENTION if needs_attention else 0
 
 
 if __name__ == "__main__":
