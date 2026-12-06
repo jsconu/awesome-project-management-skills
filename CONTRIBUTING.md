@@ -2,17 +2,17 @@
 
 Thanks for suggesting a skill. There are two ways to do it:
 
-- **The easy way:** fill in the [suggestion form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). You don't need to edit any files.
+- **The easy way:** fill in the [suggestion form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). Only two questions are required: a direct link to the skill and the project-management task it helps with.
 - **A pull request:** add one line to `README.md`, following the rules below. A check runs on your pull request to test the format and your link.
 
 ## What gets in
 
 - It is for people who run projects, programs, portfolios or agile teams. Skills for coding agents that plan their own work go in their own section.
-- It has at least one skill file (`SKILL.md` or the equivalent for its assistant). A list of prompts, or a plan to build skills later, doesn't count yet.
-- Its README says what it does and how to install it.
-- It was updated in the last 12 months.
-- Connectors are listed only when the tool's own vendor maintains them.
-- Your own project is welcome. Say so in the pull request.
+- **Skills** need at least one skill file (`SKILL.md` or the equivalent for its assistant). A list of prompts, or a plan to build skills later, doesn't count yet.
+- **Official connectors** have their own rule: the tool's own vendor maintains them and publishes setup instructions. They don't need a skill file.
+- Its README or docs say what it does and how to install it.
+- It is actively maintained when you suggest it. Usually that means an update in the last 12 months.
+- Your own project is welcome. Say so in the pull request or the form, and the list will note it.
 
 ## How to add an entry
 
@@ -29,6 +29,12 @@ Thanks for suggesting a skill. There are two ways to do it:
 
 ## Changes and removals
 
-An entry is removed when it stops meeting these rules, for example when the repository is archived or deleted, or has had no updates for 12 months. A weekly check tests every link and lists anything that needs attention in an issue called "Weekly list check". If you maintain an entry and want it changed or removed, open an issue.
+A weekly check tests every link and skill location. It keeps one issue called "Weekly list check" open while something needs attention and closes it when nothing does.
+
+- **Fixed:** broken links, moved repositories and skill folders that no longer exist.
+- **Reviewed:** archived repositories, entries with no updates for 12 months, and links with no `SKILL.md`. Twelve months without updates is a prompt to take a look, not an automatic cutoff. A skill that still works and is still useful can stay, with its link and a short reason added to `scripts/reviewed.txt`.
+- **Nothing is removed automatically.** The maintainer decides.
+
+If you maintain an entry and want it changed or removed, open an issue.
 
 To run the same check yourself: `python3 scripts/check_list.py`. It needs only Python. Set `GITHUB_TOKEN` to avoid GitHub's rate limit.
