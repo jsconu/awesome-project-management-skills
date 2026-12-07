@@ -112,6 +112,7 @@ For software teams whose AI agents plan and track their own work.
 
 ## Related
 
+- [AI is a Team Sport](https://www.scottgraffius.com/blog/files/successful-ai-teams.html) - Scott M. Graffius explains how technical expertise, communication and teamwork support successful AI projects.
 - [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) - Agent skills for every field.
 - [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Claude skills for every field.
 - [Awesome Legal Skills](https://github.com/lawve-ai/awesome-legal-skills) - Skills for legal work.
