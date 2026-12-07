@@ -10,6 +10,8 @@ Every entry was read before it was added. Skills need at least one skill file an
 
 Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills) and [Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents). They are listed under the same rules as everything else.
 
+**Did you find something useful?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Awesome+Project+Management+Skills) or tell me what resource or project task is missing. No sign-in. Email optional.
+
 ## Contents
 
 - [Getting started](#getting-started)
