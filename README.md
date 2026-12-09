@@ -100,6 +100,7 @@ For software teams whose AI agents plan and track their own work.
 - [CCPM](https://github.com/automazeio/ccpm) - Turns PRDs into epics and GitHub issues and runs several agents in parallel, with each change traced back to the spec.
 - [Project Manager Skill](https://github.com/finna/project-manager-skill) - ChatGPT skill that takes software, app and game projects through milestones, build testing and fix-and-retest loops.
 - [scrum-skill (kevanwee)](https://github.com/kevanwee/scrum-skill) - Runs Scrum with AI teammates in Codex and Claude Code, with a human product owner accountable for decisions.
+- [Three-Gate Release Kit Starter](https://github.com/pmohacks/three-gate-release-kit-starter) - MIT-licensed workflow governance skill with a strategy alignment gate, editor rules, and local pre-push safety hooks.
 
 ## Certification and study
 
