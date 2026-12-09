@@ -98,6 +98,7 @@ Many skills need to read your tools. These MCP servers are maintained by the too
 For software teams whose AI agents plan and track their own work.
 
 - [CCPM](https://github.com/automazeio/ccpm) - Turns PRDs into epics and GitHub issues and runs several agents in parallel, with each change traced back to the spec.
+- [PM Pipeline (paulmona)](https://github.com/paulmona/pm) - Takes a product idea through a PRD and technical plan to GitHub milestones and issues, with a cross-linked Notion project board.
 - [Project Manager Skill](https://github.com/finna/project-manager-skill) - ChatGPT skill that takes software, app and game projects through milestones, build testing and fix-and-retest loops.
 - [scrum-skill (kevanwee)](https://github.com/kevanwee/scrum-skill) - Runs Scrum with AI teammates in Codex and Claude Code, with a human product owner accountable for decisions.
 
@@ -120,6 +121,7 @@ For software teams whose AI agents plan and track their own work.
 - [Awesome Legal Skills](https://github.com/lawve-ai/awesome-legal-skills) - Skills for legal work.
 - [Awesome PM Skills](https://github.com/menkesu/awesome-pm-skills) - Product management workflows based on Lenny's Podcast.
 - [Awesome Project Management](https://github.com/shahedbd/awesome-project-management) - Project management tools and resources.
+- [Beats PM Kit](https://github.com/officebeats/beats-pm-kit) - Skills and agents that act as a second brain for product managers, capturing notes and surfacing follow-ups.
 - [Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills) - Skills for product managers.
 
 ## Contributing

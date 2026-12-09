@@ -5,3 +5,4 @@
 # reason with the date it was reviewed.
 
 https://github.com/smartsheet/cli-agent-power-tools  # Smartsheet's official tools use Claude Code agent files instead of SKILL.md (2026-12-05)
+https://github.com/paulmona/pm  # Claude Code plugin built from /pm command files instead of SKILL.md (2026-12-09)
