@@ -2,15 +2,31 @@
 
 > A curated list of AI agent skills for project managers, program managers, PMO leaders and Scrum Masters.
 
+**What do you need to do today?** [Check a status report](#project-and-pmo-collections) · [Plan a sprint](#agile-and-scrum) · [Update Jira or Smartsheet](#working-in-your-tracker) · [Browse all categories](#contents)
+
+### Try a status check without installing anything
+
+Copy this fictional example into your AI assistant.
+
+```text
+Review this update before I send it to the sponsor.
+
+My draft says we're green for a June 12 launch.
+The vendor says the test environment will be ready June 11.
+Our plan requires three full days of testing once it's ready.
+Testing must finish before launch.
+
+Write a two-sentence sponsor update. Explain what puts the date
+at risk and ask for one decision. Don't invent a new launch date.
+```
+
+**Example sponsor update**
+
+> The June 12 launch is at risk because the test environment arrives June 11 and we need three full days of testing. Should we ask the vendor for earlier access or move the launch?
+
+**Want to save this list?** Sign in to GitHub and click **☆ Star** at the [top of this page](https://github.com/jsconu/awesome-project-management-skills). You can find it again under [Your stars](https://github.com/stars). You can also bookmark this page without an account.
+
 **Know a skill that helps with project work? [Suggest it with a two-question form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml).** You need a free GitHub account, but no Markdown or pull request.
-
-A skill is a folder of instructions, usually a `SKILL.md` file, that teaches an AI assistant how to do one job. You install it once, and the assistant uses it when that job comes up. Skills work in Claude, and most of them also work in ChatGPT, Copilot, Gemini, Cursor, Codex and other assistants that follow the [Agent Skills](https://agentskills.io) format.
-
-Every entry was read before it was added. Skills need at least one skill file and install instructions, and must be actively maintained when they're added. Official connectors are listed when the tool's own vendor maintains them. A weekly check tests every link and skill location and flags archived or inactive entries for review. Being listed is not a review of quality or security, so read a skill before you install it, especially one that runs scripts.
-
-Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills) and [Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents). They are listed under the same rules as everything else.
-
-**Did you find something useful?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Awesome+Project+Management+Skills) or tell me what resource or project task is missing. No sign-in. Email optional.
 
 ## Contents
 
@@ -28,6 +44,8 @@ Disclosure: I maintain [PMO Skills](https://github.com/jsconu/pmo-skills) and [O
 
 ## Getting started
 
+A skill is a set of reusable instructions for a task like reviewing a status report. Pick a task above, open a project and follow its installation guide for your assistant. Many projects store their instructions in a `SKILL.md` file. Read the instructions and any scripts before installing a skill.
+
 - [Agent Skills](https://agentskills.io) - The open format most of these skills follow, with the list of assistants that support it.
 - [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) - Anthropic's guide to turning skills on and uploading them.
 
@@ -42,7 +60,6 @@ Sets of skills for people who run projects, programs and portfolios.
 - [PMO Assistant](https://github.com/RootCawsLLC/pmo-assistant) - Runs a daily cadence of briefs and end-of-day reports and keeps a ledger of every commitment and open item.
 - [PMO Docs](https://github.com/kmutahar/pmo-docs) - Keeps tasks, risks and decisions in YAML files and drafts project documents from them, so the assistant does not make up facts.
 - [PMO Platform](https://github.com/cody-hutson/pmo-platform) - Modules for program operations and release management in Claude Code, for senior program managers and PMO directors.
-- [PMO Skills (antasar-ai)](https://github.com/antasar-ai/pmo-skills) - Five short skills for IT PMO work, including summaries and reports written for one reader.
 - [PMO Skills (faisal50ai)](https://github.com/faisal50ai/pmo-skills) - Turns project notes into RAID log changes you can review, then writes status reports from the same records.
 - [PMO Skills (jsconu)](https://github.com/jsconu/pmo-skills) - Checks to run before a sponsor sees anything, including meeting debriefs, status challenges, date reconciliation, impact tracing and steering prep.
 - [Project Manager for Claude Cowork](https://github.com/KirKruglov/claude-project-manager) - Cowork plugin that covers a project from initiation to closure with charters, plans, budgets and risk registers. Based on PMBOK 8 and agile, in English and Russian.
@@ -101,7 +118,7 @@ For software teams whose AI agents plan and track their own work.
 - [PM Pipeline (paulmona)](https://github.com/paulmona/pm) - Takes a product idea through a PRD and technical plan to GitHub milestones and issues, with a cross-linked Notion project board.
 - [Project Manager Skill](https://github.com/finna/project-manager-skill) - ChatGPT skill that takes software, app and game projects through milestones, build testing and fix-and-retest loops.
 - [scrum-skill (kevanwee)](https://github.com/kevanwee/scrum-skill) - Runs Scrum with AI teammates in Codex and Claude Code, with a human product owner accountable for decisions.
-- [Three-Gate Release Kit Starter](https://github.com/pmohacks/three-gate-release-kit-starter) - MIT-licensed workflow governance skill with a strategy alignment gate, editor rules, and local pre-push safety hooks.
+- [Three-Gate Release Kit Starter](https://github.com/pmohacks/three-gate-release-kit-starter) - Checks proposed changes against project goals and uses local Git hooks to block unapproved pushes to release branches (submitted by its maintainer, PMO Hacks).
 
 ## Certification and study
 
@@ -117,7 +134,7 @@ For software teams whose AI agents plan and track their own work.
 ## Related
 
 - [AI is a Team Sport](https://www.scottgraffius.com/blog/files/successful-ai-teams.html) - Scott M. Graffius explains how technical expertise, communication and teamwork support successful AI projects.
-- [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) - Agent skills for every field.
+- [Awesome Agent Skills](https://github.com/VoltAgent/claude-code-skills) - Agent skills for every field.
 - [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Claude skills for every field.
 - [Awesome Legal Skills](https://github.com/lawve-ai/awesome-legal-skills) - Skills for legal work.
 - [Awesome PM Skills](https://github.com/menkesu/awesome-pm-skills) - Product management workflows based on Lenny's Podcast.
@@ -127,7 +144,15 @@ For software teams whose AI agents plan and track their own work.
 
 ## Contributing
 
+**Did you find something useful?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Awesome+Project+Management+Skills) or tell me what resource or project task is missing. No sign-in. Email optional.
+
 Suggestions are welcome. The easiest way is the [suggestion form](https://github.com/jsconu/awesome-project-management-skills/issues/new?template=suggest-a-skill.yml). To open a pull request instead, read the [contribution guidelines](CONTRIBUTING.md) first.
+
+### How entries are reviewed
+
+Each skill is checked for a skill file, installation instructions and recent activity. Official connectors must be maintained by the tool's vendor. A weekly check flags broken links, missing skill files and inactive projects. Inclusion here doesn't imply a security review.
+
+I maintain [PMO Skills](https://github.com/jsconu/pmo-skills) and [Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents). Both follow the same rules as other entries.
 
 ## License
 
