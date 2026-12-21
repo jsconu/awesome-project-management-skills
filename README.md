@@ -114,11 +114,11 @@ Many skills need to read your tools. These MCP servers are maintained by the too
 
 For software teams whose AI agents plan and track their own work.
 
+- [AI Release Kit](https://github.com/pmohacks/ai-release-kit) - Moves AI coding tool changes through review, dev, stage and production gates, with Git hooks that block unapproved pushes to live (submitted by its maintainer, PMO Hacks).
 - [CCPM](https://github.com/automazeio/ccpm) - Turns PRDs into epics and GitHub issues and runs several agents in parallel, with each change traced back to the spec.
 - [PM Pipeline (paulmona)](https://github.com/paulmona/pm) - Takes a product idea through a PRD and technical plan to GitHub milestones and issues, with a cross-linked Notion project board.
 - [Project Manager Skill](https://github.com/finna/project-manager-skill) - ChatGPT skill that takes software, app and game projects through milestones, build testing and fix-and-retest loops.
 - [scrum-skill (kevanwee)](https://github.com/kevanwee/scrum-skill) - Runs Scrum with AI teammates in Codex and Claude Code, with a human product owner accountable for decisions.
-- [Three-Gate Release Kit Starter](https://github.com/pmohacks/three-gate-release-kit-starter) - Checks proposed changes against project goals and uses local Git hooks to block unapproved pushes to release branches (submitted by its maintainer, PMO Hacks).
 
 ## Certification and study
 
