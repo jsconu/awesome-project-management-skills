@@ -75,6 +75,7 @@ Big general collections with a section for project work.
 
 ## Agile and Scrum
 
+- [Every Idea (EI Free 2.9.0 beta)](https://github.com/shinchuljin77/every-idea-retrospectives) - Compares two sprints using dated, anonymized notes from the last 28 days and suggests one improvement to test, in English and Korean (submitted by its maintainer, shinchuljin77; custom free-use terms).
 - [Jira Board Discovery](https://github.com/ilyaszhunussov/jira-board-discovery) - Interviews a team's manager and recommends a Jira board, statuses and settings.
 - [Loremaster](https://github.com/loremaster-ai/loremaster) - Scrum Master and PM skills for Hermes Agent, built around a project wiki that stays the source of truth.
 - [One Page Report](https://github.com/saviossouto-claudeai/one-page-report) - Turns a Jira or Azure DevOps CSV export into flow metrics and a probabilistic forecast for a one-page sprint report. In Portuguese and English.
