@@ -136,10 +136,14 @@ For software teams whose AI agents plan and track their own work.
 
 - [AI is a Team Sport](https://www.scottgraffius.com/blog/files/successful-ai-teams.html) - Scott M. Graffius explains how technical expertise, communication and teamwork support successful AI projects.
 - [Awesome Agent Skills](https://github.com/VoltAgent/claude-code-skills) - Agent skills for every field.
+- [Awesome AI Enablement Skills](https://github.com/jsconu/awesome-ai-enablement-skills) - Skills for putting AI to work across an organization.
 - [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Claude skills for every field.
+- [Awesome Customer Experience Skills](https://github.com/jsconu/awesome-customer-experience-skills) - Skills for customer outcomes and service operations.
 - [Awesome Legal Skills](https://github.com/lawve-ai/awesome-legal-skills) - Skills for legal work.
 - [Awesome PM Skills](https://github.com/menkesu/awesome-pm-skills) - Product management workflows based on Lenny's Podcast.
+- [Awesome Process Improvement Skills](https://github.com/jsconu/awesome-process-improvement-skills) - Skills for operational excellence and better workflows.
 - [Awesome Project Management](https://github.com/shahedbd/awesome-project-management) - Project management tools and resources.
+- [Awesome Workplace Skills](https://github.com/jsconu/awesome-workplace-skills) - Skills for everyday professional work.
 - [Beats PM Kit](https://github.com/officebeats/beats-pm-kit) - Skills and agents that act as a second brain for product managers, capturing notes and surfacing follow-ups.
 - [Product Manager Skills](https://github.com/deanpeters/Product-Manager-Skills) - Skills for product managers.
 
